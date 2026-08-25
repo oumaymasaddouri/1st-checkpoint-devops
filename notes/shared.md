@@ -1,3 +1,3 @@
 # Shared Note
 
-This note is maintained by the team.
+Alice's update: record decisions close to the work that motivated them.
