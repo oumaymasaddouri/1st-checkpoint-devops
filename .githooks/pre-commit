@@ -1,0 +1,25 @@
+#!/bin/sh
+
+set -eu
+
+failed=0
+for file in $(git diff --cached --name-only --diff-filter=ACM -- '*.md'); do
+    if ! git show ":$file" | awk '
+        /^# / {
+            title = substr($0, 3)
+            sub(/[[:space:]]+$/, "", title)
+            if (title != "") {
+                found = 1
+                exit
+            }
+        }
+        END { exit(found ? 0 : 1) }
+    '; then
+        printf 'pre-commit: %s must have a non-empty level-1 title ("# Title").\n' "$file" >&2
+        failed=1
+    fi
+done
+
+if [ "$failed" -ne 0 ]; then
+    exit 1
+fi
