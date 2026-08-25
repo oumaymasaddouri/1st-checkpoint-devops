@@ -1,3 +1,3 @@
 # Shared Note
 
-This note is maintained by the team.
+Bob's update: keep shared notes concise so they remain easy to scan.
